@@ -1,0 +1,108 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <style>
+        .scroll-text {
+            background-color: navy;
+            color: white;
+            padding: 8px 0;
+            animation: scroll-left 15s linear infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+     
+        .navbar-custom {
+            background-color: #00bcd4;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .navbar-custom h4 a {
+            color: white;
+            margin-right: 40px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar-custom h4 a:hover {
+            color: #ffc107;
+        }
+
+        .navbar-login input {
+            margin-left: 10px;
+            padding: 5px 15px;
+            border: none;
+            background-color: #ffc107;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .list-group-item a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .list-group-item a:hover {
+            color: #007bff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Scrolling Welcome Text -->
+    <div class="scroll-text text-center">
+        <h5>~ Welcome To My Project ~</h5>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar-custom">
+        <h4 class="m-0">
+            <a href="/Invoice">Invoice</a>
+            <a href="/Customer">Customer</a>
+            <a href="/Admin">Admin</a>
+        </h4>
+        <div class="navbar-login">
+            <input type="button" value="Login" id="a1" />
+            <input type="button" value="Logout" id="a2" />
+        </div>
+    </div>
+
+    <!-- Sidebar + Main Content -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <ul class="list-group">
+                    <li class="list-group-item"><a href="/DashBoard">Dashboard</a></li>
+                    <li class="list-group-item"><a href="/Customer">Customer</a></li>
+                    <li class="list-group-item"><a href="/Item">Items</a></li>
+                    <li class="list-group-item"><a href="/Invoice">Invoice Details</a></li>
+                    <li class="list-group-item"><a href="/Payments">Payments</a></li>
+                </ul>
+            </div>
+
+            <!-- Dynamic Content -->
+            <div class="col-md-9">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

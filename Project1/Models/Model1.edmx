@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="WORKWITHJSONModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tblbillDetails">
+          <Key>
+            <PropertyRef Name="billId" />
+          </Key>
+          <Property Name="billId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="billDate" Type="date" />
+          <Property Name="customerId" Type="int" />
+          <Property Name="totalAmount" Type="float" />
+          <Property Name="billStatus" Type="varchar" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="tblbillItems">
+          <Key>
+            <PropertyRef Name="billItemId" />
+          </Key>
+          <Property Name="billItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="billId" Type="int" />
+          <Property Name="itemId" Type="int" />
+          <Property Name="quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="tblbillPayments">
+          <Key>
+            <PropertyRef Name="paymentId" />
+          </Key>
+          <Property Name="paymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="billId" Type="int" />
+          <Property Name="paymentDate" Type="date" />
+          <Property Name="paymentAmount" Type="float" />
+          <Property Name="paymentMode" Type="varchar" MaxLength="20" />
+          <Property Name="description" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Tblcustomers">
+          <Key>
+            <PropertyRef Name="customerId" />
+          </Key>
+          <Property Name="customerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="customerName" Type="varchar" MaxLength="50" />
+          <Property Name="address" Type="varchar" MaxLength="200" />
+          <Property Name="mobileNumber" Type="varchar" MaxLength="20" />
+          <Property Name="emailAddress" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblItem">
+          <Key>
+            <PropertyRef Name="itemId" />
+          </Key>
+          <Property Name="itemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="itemName" Type="varchar" MaxLength="50" />
+          <Property Name="rate" Type="float" />
+          <Property Name="tax" Type="float" />
+          <Property Name="stockQuantity" Type="int" />
+        </EntityType>
+        <Association Name="akhid">
+          <End Role="tblbillDetails" Type="Self.tblbillDetails" Multiplicity="0..1" />
+          <End Role="tblbillPayments" Type="Self.tblbillPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblbillDetails">
+              <PropertyRef Name="billId" />
+            </Principal>
+            <Dependent Role="tblbillPayments">
+              <PropertyRef Name="billId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fkid">
+          <End Role="Tblcustomers" Type="Self.Tblcustomers" Multiplicity="0..1" />
+          <End Role="tblbillDetails" Type="Self.tblbillDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tblcustomers">
+              <PropertyRef Name="customerId" />
+            </Principal>
+            <Dependent Role="tblbillDetails">
+              <PropertyRef Name="customerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ikid">
+          <End Role="tblbillDetails" Type="Self.tblbillDetails" Multiplicity="0..1" />
+          <End Role="tblbillItems" Type="Self.tblbillItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblbillDetails">
+              <PropertyRef Name="billId" />
+            </Principal>
+            <Dependent Role="tblbillItems">
+              <PropertyRef Name="billId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="jkid">
+          <End Role="tblItem" Type="Self.tblItem" Multiplicity="0..1" />
+          <End Role="tblbillItems" Type="Self.tblbillItems" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblItem">
+              <PropertyRef Name="itemId" />
+            </Principal>
+            <Dependent Role="tblbillItems">
+              <PropertyRef Name="itemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WORKWITHJSONModelStoreContainer">
+          <EntitySet Name="tblbillDetails" EntityType="Self.tblbillDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblbillItems" EntityType="Self.tblbillItems" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblbillPayments" EntityType="Self.tblbillPayments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tblcustomers" EntityType="Self.Tblcustomers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblItem" EntityType="Self.tblItem" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="akhid" Association="Self.akhid">
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+            <End Role="tblbillPayments" EntitySet="tblbillPayments" />
+          </AssociationSet>
+          <AssociationSet Name="fkid" Association="Self.fkid">
+            <End Role="Tblcustomers" EntitySet="Tblcustomers" />
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+          </AssociationSet>
+          <AssociationSet Name="ikid" Association="Self.ikid">
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+            <End Role="tblbillItems" EntitySet="tblbillItems" />
+          </AssociationSet>
+          <AssociationSet Name="jkid" Association="Self.jkid">
+            <End Role="tblItem" EntitySet="tblItem" />
+            <End Role="tblbillItems" EntitySet="tblbillItems" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WORKWITHJSONModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tblbillDetail">
+          <Key>
+            <PropertyRef Name="billId" />
+          </Key>
+          <Property Name="billId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="billDate" Type="DateTime" Precision="0" />
+          <Property Name="customerId" Type="Int32" />
+          <Property Name="totalAmount" Type="Double" />
+          <Property Name="billStatus" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tblbillPayments" Relationship="Self.akhid" FromRole="tblbillDetails" ToRole="tblbillPayments" />
+          <NavigationProperty Name="Tblcustomer" Relationship="Self.fkid" FromRole="tblbillDetails" ToRole="Tblcustomers" />
+          <NavigationProperty Name="tblbillItems" Relationship="Self.ikid" FromRole="tblbillDetails" ToRole="tblbillItems" />
+        </EntityType>
+        <EntityType Name="tblbillItem">
+          <Key>
+            <PropertyRef Name="billItemId" />
+          </Key>
+          <Property Name="billItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="billId" Type="Int32" />
+          <Property Name="itemId" Type="Int32" />
+          <Property Name="quantity" Type="Int32" />
+          <NavigationProperty Name="tblbillDetail" Relationship="Self.ikid" FromRole="tblbillItems" ToRole="tblbillDetails" />
+          <NavigationProperty Name="tblItem" Relationship="Self.jkid" FromRole="tblbillItems" ToRole="tblItem" />
+        </EntityType>
+        <EntityType Name="tblbillPayment">
+          <Key>
+            <PropertyRef Name="paymentId" />
+          </Key>
+          <Property Name="paymentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="billId" Type="Int32" />
+          <Property Name="paymentDate" Type="DateTime" Precision="0" />
+          <Property Name="paymentAmount" Type="Double" />
+          <Property Name="paymentMode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tblbillDetail" Relationship="Self.akhid" FromRole="tblbillPayments" ToRole="tblbillDetails" />
+        </EntityType>
+        <EntityType Name="Tblcustomer">
+          <Key>
+            <PropertyRef Name="customerId" />
+          </Key>
+          <Property Name="customerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="customerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="mobileNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="emailAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tblbillDetails" Relationship="Self.fkid" FromRole="Tblcustomers" ToRole="tblbillDetails" />
+        </EntityType>
+        <EntityType Name="tblItem">
+          <Key>
+            <PropertyRef Name="itemId" />
+          </Key>
+          <Property Name="itemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="itemName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="rate" Type="Double" />
+          <Property Name="tax" Type="Double" />
+          <Property Name="stockQuantity" Type="Int32" />
+          <NavigationProperty Name="tblbillItems" Relationship="Self.jkid" FromRole="tblItem" ToRole="tblbillItems" />
+        </EntityType>
+        <Association Name="akhid">
+          <End Role="tblbillDetails" Type="Self.tblbillDetail" Multiplicity="0..1" />
+          <End Role="tblbillPayments" Type="Self.tblbillPayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblbillDetails">
+              <PropertyRef Name="billId" />
+            </Principal>
+            <Dependent Role="tblbillPayments">
+              <PropertyRef Name="billId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fkid">
+          <End Role="Tblcustomers" Type="Self.Tblcustomer" Multiplicity="0..1" />
+          <End Role="tblbillDetails" Type="Self.tblbillDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tblcustomers">
+              <PropertyRef Name="customerId" />
+            </Principal>
+            <Dependent Role="tblbillDetails">
+              <PropertyRef Name="customerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ikid">
+          <End Role="tblbillDetails" Type="Self.tblbillDetail" Multiplicity="0..1" />
+          <End Role="tblbillItems" Type="Self.tblbillItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblbillDetails">
+              <PropertyRef Name="billId" />
+            </Principal>
+            <Dependent Role="tblbillItems">
+              <PropertyRef Name="billId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="jkid">
+          <End Role="tblItem" Type="Self.tblItem" Multiplicity="0..1" />
+          <End Role="tblbillItems" Type="Self.tblbillItem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblItem">
+              <PropertyRef Name="itemId" />
+            </Principal>
+            <Dependent Role="tblbillItems">
+              <PropertyRef Name="itemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WORKWITHJSONEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tblbillDetails" EntityType="Self.tblbillDetail" />
+          <EntitySet Name="tblbillItems" EntityType="Self.tblbillItem" />
+          <EntitySet Name="tblbillPayments" EntityType="Self.tblbillPayment" />
+          <EntitySet Name="Tblcustomers" EntityType="Self.Tblcustomer" />
+          <EntitySet Name="tblItems" EntityType="Self.tblItem" />
+          <AssociationSet Name="akhid" Association="Self.akhid">
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+            <End Role="tblbillPayments" EntitySet="tblbillPayments" />
+          </AssociationSet>
+          <AssociationSet Name="fkid" Association="Self.fkid">
+            <End Role="Tblcustomers" EntitySet="Tblcustomers" />
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+          </AssociationSet>
+          <AssociationSet Name="ikid" Association="Self.ikid">
+            <End Role="tblbillDetails" EntitySet="tblbillDetails" />
+            <End Role="tblbillItems" EntitySet="tblbillItems" />
+          </AssociationSet>
+          <AssociationSet Name="jkid" Association="Self.jkid">
+            <End Role="tblItem" EntitySet="tblItems" />
+            <End Role="tblbillItems" EntitySet="tblbillItems" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="WORKWITHJSONModelStoreContainer" CdmEntityContainer="WORKWITHJSONEntities">
+          <EntitySetMapping Name="tblbillDetails">
+            <EntityTypeMapping TypeName="WORKWITHJSONModel.tblbillDetail">
+              <MappingFragment StoreEntitySet="tblbillDetails">
+                <ScalarProperty Name="billId" ColumnName="billId" />
+                <ScalarProperty Name="billDate" ColumnName="billDate" />
+                <ScalarProperty Name="customerId" ColumnName="customerId" />
+                <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+                <ScalarProperty Name="billStatus" ColumnName="billStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblbillItems">
+            <EntityTypeMapping TypeName="WORKWITHJSONModel.tblbillItem">
+              <MappingFragment StoreEntitySet="tblbillItems">
+                <ScalarProperty Name="billItemId" ColumnName="billItemId" />
+                <ScalarProperty Name="billId" ColumnName="billId" />
+                <ScalarProperty Name="itemId" ColumnName="itemId" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblbillPayments">
+            <EntityTypeMapping TypeName="WORKWITHJSONModel.tblbillPayment">
+              <MappingFragment StoreEntitySet="tblbillPayments">
+                <ScalarProperty Name="paymentId" ColumnName="paymentId" />
+                <ScalarProperty Name="billId" ColumnName="billId" />
+                <ScalarProperty Name="paymentDate" ColumnName="paymentDate" />
+                <ScalarProperty Name="paymentAmount" ColumnName="paymentAmount" />
+                <ScalarProperty Name="paymentMode" ColumnName="paymentMode" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tblcustomers">
+            <EntityTypeMapping TypeName="WORKWITHJSONModel.Tblcustomer">
+              <MappingFragment StoreEntitySet="Tblcustomers">
+                <ScalarProperty Name="customerId" ColumnName="customerId" />
+                <ScalarProperty Name="customerName" ColumnName="customerName" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="mobileNumber" ColumnName="mobileNumber" />
+                <ScalarProperty Name="emailAddress" ColumnName="emailAddress" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblItems">
+            <EntityTypeMapping TypeName="WORKWITHJSONModel.tblItem">
+              <MappingFragment StoreEntitySet="tblItem">
+                <ScalarProperty Name="itemId" ColumnName="itemId" />
+                <ScalarProperty Name="itemName" ColumnName="itemName" />
+                <ScalarProperty Name="rate" ColumnName="rate" />
+                <ScalarProperty Name="tax" ColumnName="tax" />
+                <ScalarProperty Name="stockQuantity" ColumnName="stockQuantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

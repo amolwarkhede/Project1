@@ -1,0 +1,221 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/View.cshtml";
+}
+<head>
+    <script>
+
+        $(document).ready(function () {
+            GetAllItems();
+
+            $("#btnadd").click(function () {
+                AddItems();
+            });
+            $("#tblupdate").click(function () {
+
+                UpdateItem();
+            });
+            $("#tbldelete").click(function () {
+                DeleteItems();
+            });
+        });
+
+        function GetAllItems() {
+            $.ajax({
+                url: '/Item/GetAllItems',
+                method: 'get',
+                contantType: 'Application/json',
+                success: function (resp) {
+                    $("#tbldata").empty();
+                    $.each(resp, function (i, d) {
+                        $("#tbldata").append("<tr><td>" + (i + 1) + "</td><td>" + d.itemName + "</td><td>" + d.rate + "</td><td>" + d.tax + "</td><td>" + d.stockQuantity + "</td><td><input type='button' value='View'  onclick='viewItem(" + d.itemId + ")'/></td></tr>");
+                    })
+                }
+            });
+        };
+        function AddItems() {
+            var n = $("#txtName").val();
+            var r = $("#txtrate").val();
+            var t = $("#txttax").val();
+            var s = $("#txtstock").val();
+
+            var obj = { "itemName": n, "rate": r, "tax": t, "stockQuantity": s };
+            $.ajax({
+                url: '/Item/AddItems',
+                method: 'post',
+                data: JSON.stringify(obj),
+                contentType: 'application/json',
+                success: function (resp) {
+                    alert(resp);
+                    GetAllItems();
+                    clear();
+
+                }
+
+            });
+        };
+        function clear() {
+            $("#txtid").val("");
+            $("#txtName").val("");
+            $("#txtrate").val("");
+            $("#txttax").val("");
+            $("#txtstock").val("");
+        }
+
+
+        function viewItem(id) {
+            $.ajax({
+                url: '/Item/GetItemID/' + id,
+                method: 'get',
+                contentType: 'application/json',
+                success: function (resp) {
+
+                    $("#txtid").val(resp.itemId);
+                    $("#txtName").val(resp.itemName);
+                    $("#txtrate").val(resp.rate);
+                    $("#txttax").val(resp.tax);
+                    $("#txtstock").val(resp.stockQuantity);
+
+                }
+
+            });
+        };
+
+
+
+        function UpdateItem() {
+            var i = $("#txtid").val();
+            var n = $("#txtName").val();
+            var r = $("#txtrate").val();
+            var t = $("#txttax").val();
+            var s = $("#txtstock").val();
+
+            var st = { "itemId": i, "itemName": n, "rate": r, "tax": t, "stockQuantity": s };
+            $.ajax({
+                url: '/Item/UpdateItem',
+                method: 'post',
+                data: JSON.stringify(st),
+                contentType: 'application/json',
+                success: function (resp) {
+                    alert(resp);
+                    GetAllItems();
+                    clear();
+
+                }
+
+            });
+        };
+
+        function DeleteItems() {
+
+            var id = $("#txtid").val();
+            $.ajax({
+                url: '/Item/DeleteItems/' + id,
+                method: 'post',
+                contentType: 'application/json',
+                success: function (resp) {
+                    alert(resp);
+                    GetAllStudent();
+                    clear();
+
+                }
+
+            });
+        };
+        function clear() {
+            $("#txtid").val("");
+            $("#txtName").val("");
+            $("#txtrate").val("");
+            $("#txttax").val("");
+            $("#txtstock").val("");
+        }
+
+
+
+   
+        $(document).ready(function () {
+            LoadCustomerDropdown(); // load on page load
+    });
+
+        function LoadCustomerDropdown() {
+            $.ajax({
+                url: '/Customer/GetAllCustomer',
+                method: 'get',
+                contentType: 'application/json',
+                success: function (resp) {
+                    var ddl = $("#ddcustomer");
+                    ddl.empty(); // clear previous items
+                    ddl.append('<option value="">-- Select Customer --</option>');
+                    $.each(resp, function (i, d) {
+                        ddl.append('<option value="' + d.customerId + '">' + d.customerName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert("Failed to load customer data.");
+                }
+            });
+    }
+
+    </script>
+</head>
+    <body>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card" style="background-color: plum; ">
+                    <div class="card-header">
+                        <h1 style="color:black; font-style:italic;">Item Details</h1>
+                    </div>
+                    <div class="card-body" style="font-style:italic; ">
+                        <div class="form-group">
+                            <label>Item Id</label>
+                            <input type="text" id="txtid" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Item Name</label>
+                            <input type="text" id="txtName" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Items Rate</label>
+                            <input type="text" id="txtrate" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Tax</label>
+                            <input type="text" id="txttax" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Quantity</label>
+                            <input type="text" id="txtstock" class="form-control" />
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-success" id="btnadd">Add</button>
+
+                        <button class="btn btn-warning" id="tblupdate">Update</button>
+                        <button class="btn btn-danger" id="tbldelete">Delete</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-8">
+                <table class="table table-bordered">
+                    <thead >
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Item Name</th>
+                            <th>Items Rate</th>
+                            <th>Tax</th>
+                            <th>Stock Quantity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbldata"></tbody>
+                </table>
+            </div>
+        </div>
+    </body>
